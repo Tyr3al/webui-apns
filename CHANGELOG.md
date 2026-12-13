@@ -4,6 +4,80 @@ All notable changes to this project will be documented in this file. This projec
 
 ## [Unreleased]
 
+## [2.2.0-apns.1] - 2026-12-13
+
+### Changed
+- Rebased onto upstream [v2.2.0](https://github.com/stalwartlabs/webui/blob/main/CHANGELOG.md) (from v2.0.6), picking up mail rules, junk e-mail lists, working hours, branding and the page-registry refactor from upstream v2.1.0–v2.2.0. The XAPS push-device pages are now registered through upstream's page registry (`src/extensions/pages.ts`); their visibility rules are unchanged.
+- Requires stalwart-apns `1.2.4-apns.1` or later (upstream raised `minServerVersion` to 1.2.4).
+
+## [2.2.0] - 2026-12-07
+
+### Added
+- Branding under Settings > Branding, and on tenant and domain forms:
+    - Display name, logos for light and dark backgrounds, icon, accent colours, font, corners, colour scheme, footer text, links, cookie notice, "Powered by Stalwart" switch and per-language translations.
+    - Image fields with upload or https URL, thumbnails on light and dark backgrounds, and checks for type, size and (for the icon) a square of at least 128 pixels before saving.
+    - Field Access table to choose, field by field, whether tenant and domain administrators may change the brand below or the field is locked.
+    - Live preview of the sign-in page and of a system email, using the same colour palette as the server.
+- The panel shows the brand of the signed-in user's domain: logo, display name in the page title, favicon, accent colours, font and the brand's colour scheme when the user has not chosen a theme.
+- Translation fields show the untranslated value as a placeholder.
+
+### Changed
+- Searchable selects (languages, time zones and others) rank options whose words start with the typed text first and match every typed word.
+- Errors the server reports on a nested field name that field (for example "Branding: Font").
+- Embedded objects with several sections show the section titles as headings.
+- Empty colour fields show a checkerboard swatch instead of black.
+
+## [2.1.3] - 2026-12-03
+
+### Fixed
+- Browser auto-translation (Chrome, Edge, Safari) is turned off for the web interface, which crashed with a `removeChild` error when the translator rewrote the page.
+- Forms: Save is enabled as soon as a field is edited, without leaving the field first, and the Delete, Cancel and Save buttons no longer move when the "Unsaved changes" label appears.
+
+## [2.1.2] - 2026-11-29
+
+### Fixed
+- Sign-in no longer sends `prompt=login`, so an existing single sign-on session at an external OpenID Connect provider is reused instead of asking for the login again.
+- Calendars, address books and mailboxes that still hold events, contacts or messages can be deleted. The delete confirmation says that their contents are deleted with them.
+- Dashboard:
+  - Counter charts drop to zero in empty intervals instead of repeating the last value, so a short burst (for example the morning DMARC and TLS reports) no longer shows as hours of steady activity.
+  - Pass, ham and other good series are drawn in teal and fail or spam in red, instead of the reverse.
+- Mail Rules editor: alternatives and exceptions keep their place. Adding an exception no longer moves the "Add alternative" button below it, and the add buttons are evenly spaced.
+
+## [2.1.1] - 2026-11-23
+
+### Added
+- Mail Rules editor: rules that apply only while the vacation response is in effect, stop-only rules, and replies sent to every message.
+
+### Changed
+- Mail Rules editor follows the new rule format: conditions that must all match, alternatives of which at least one must match, and exceptions, each explained in plain words.
+- Rule page with a summary of what the rule does, a Conditions step and an Actions step. Each action appears at most once, as a card added from grouped buttons.
+- Trash and Junk are ordinary move and copy targets, and read, flagged and not spam are shown by name instead of as keywords.
+- The rule summary is fully translatable: whole-sentence templates, plural forms and lists joined for the user's locale.
+
+## [2.1.0] - 2026-11-18
+
+### Added
+- Mail Rules editor under Account > Filters & Auto-Replies:
+    - Rules listed as readable sentences, with an enable switch and reordering by drag and drop, keyboard or menu.
+    - Rule builder with "all / any" conditions, exceptions and actions on compact rows.
+- Blocked senders and Safe senders pages under Account > Filters & Auto-Replies.
+- Vacation Response page with a date range picker.
+- Weekly schedule editor for working hours (Account > Calendars > Settings) and mail rule schedules.
+- Searchable time zone picker that shows UTC offsets and offers the browser's time zone.
+- Local time and local date fields, with a time input that follows the 12-hour or 24-hour clock of the user's locale.
+- Pasting several values at once into list fields, with duplicate and invalid entry reporting.
+
+### Changed
+- Map entries use the value format their key declares in the schema, so the maximum disk space quota is entered with the size field (unit selector) and shown with units.
+- Account pages follow the account selected in the top bar, including management settings.
+- Forms check required fields and minimum item counts inside nested lists before saving.
+
+### Fixed
+- Lists below their minimum number of entries are reported on the field before saving.
+- On phones, select menus no longer cut off long labels, popovers keep a margin from the screen edge, and object pickers no longer show an empty row.
+- Search boxes use a clear button that matches the theme.
+- Switching an object to another variant (for example an MTA route from Local to MX) no longer fails with "name: required": unchanged immutable fields are now sent with the new variant.
+
 ## [2.0.6-apns.1] - 2026-11-16
 
 ### Changed
